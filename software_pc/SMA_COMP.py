@@ -38,6 +38,11 @@ def interpretar_sensor(comando, datos):
     if LONGITUD_RX.get(comando) != len(datos):
         raise ValueError('Comando de sensor o longitud incorrectos')
     valor = int.from_bytes(datos, 'big')
+    if comando == 0x02:
+        if valor == 0xFFFF:
+            return "Sensor calentándose"
+        if valor == 0xFFFE:
+            return "Medición no disponible"
     if comando == 0:
         if valor > 2:
             raise ValueError('Categoría de ruido no válida')

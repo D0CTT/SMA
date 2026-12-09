@@ -14,6 +14,8 @@
       <itemPath>sensores.h</itemPath>
       <itemPath>pwm.h</itemPath>
       <itemPath>spi-master-v1.h</itemPath>
+      <itemPath>leds.h</itemPath>
+      <itemPath>configuracion.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -38,6 +40,8 @@
       <itemPath>sensores.c</itemPath>
       <itemPath>pwm.c</itemPath>
       <itemPath>spi-master-v1.c</itemPath>
+      <itemPath>leds.c</itemPath>
+      <itemPath>configuracion.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>

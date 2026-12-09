@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=interrupciones.c main.c uart.c protocolo.c timer0.c adc.c i2c-v2.c i2c.c sensores.c pwm.c spi-master-v1.c
+SOURCEFILES_QUOTED_IF_SPACED=interrupciones.c main.c uart.c protocolo.c timer0.c adc.c i2c-v2.c i2c.c sensores.c pwm.c spi-master-v1.c leds.c configuracion.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/interrupciones.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/protocolo.p1 ${OBJECTDIR}/timer0.p1 ${OBJECTDIR}/adc.p1 ${OBJECTDIR}/i2c-v2.p1 ${OBJECTDIR}/i2c.p1 ${OBJECTDIR}/sensores.p1 ${OBJECTDIR}/pwm.p1 ${OBJECTDIR}/spi-master-v1.p1
-POSSIBLE_DEPFILES=${OBJECTDIR}/interrupciones.p1.d ${OBJECTDIR}/main.p1.d ${OBJECTDIR}/uart.p1.d ${OBJECTDIR}/protocolo.p1.d ${OBJECTDIR}/timer0.p1.d ${OBJECTDIR}/adc.p1.d ${OBJECTDIR}/i2c-v2.p1.d ${OBJECTDIR}/i2c.p1.d ${OBJECTDIR}/sensores.p1.d ${OBJECTDIR}/pwm.p1.d ${OBJECTDIR}/spi-master-v1.p1.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/interrupciones.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/protocolo.p1 ${OBJECTDIR}/timer0.p1 ${OBJECTDIR}/adc.p1 ${OBJECTDIR}/i2c-v2.p1 ${OBJECTDIR}/i2c.p1 ${OBJECTDIR}/sensores.p1 ${OBJECTDIR}/pwm.p1 ${OBJECTDIR}/spi-master-v1.p1 ${OBJECTDIR}/leds.p1 ${OBJECTDIR}/configuracion.p1
+POSSIBLE_DEPFILES=${OBJECTDIR}/interrupciones.p1.d ${OBJECTDIR}/main.p1.d ${OBJECTDIR}/uart.p1.d ${OBJECTDIR}/protocolo.p1.d ${OBJECTDIR}/timer0.p1.d ${OBJECTDIR}/adc.p1.d ${OBJECTDIR}/i2c-v2.p1.d ${OBJECTDIR}/i2c.p1.d ${OBJECTDIR}/sensores.p1.d ${OBJECTDIR}/pwm.p1.d ${OBJECTDIR}/spi-master-v1.p1.d ${OBJECTDIR}/leds.p1.d ${OBJECTDIR}/configuracion.p1.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/interrupciones.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/protocolo.p1 ${OBJECTDIR}/timer0.p1 ${OBJECTDIR}/adc.p1 ${OBJECTDIR}/i2c-v2.p1 ${OBJECTDIR}/i2c.p1 ${OBJECTDIR}/sensores.p1 ${OBJECTDIR}/pwm.p1 ${OBJECTDIR}/spi-master-v1.p1
+OBJECTFILES=${OBJECTDIR}/interrupciones.p1 ${OBJECTDIR}/main.p1 ${OBJECTDIR}/uart.p1 ${OBJECTDIR}/protocolo.p1 ${OBJECTDIR}/timer0.p1 ${OBJECTDIR}/adc.p1 ${OBJECTDIR}/i2c-v2.p1 ${OBJECTDIR}/i2c.p1 ${OBJECTDIR}/sensores.p1 ${OBJECTDIR}/pwm.p1 ${OBJECTDIR}/spi-master-v1.p1 ${OBJECTDIR}/leds.p1 ${OBJECTDIR}/configuracion.p1
 
 # Source Files
-SOURCEFILES=interrupciones.c main.c uart.c protocolo.c timer0.c adc.c i2c-v2.c i2c.c sensores.c pwm.c spi-master-v1.c
+SOURCEFILES=interrupciones.c main.c uart.c protocolo.c timer0.c adc.c i2c-v2.c i2c.c sensores.c pwm.c spi-master-v1.c leds.c configuracion.c
 
 
 
@@ -176,6 +176,22 @@ ${OBJECTDIR}/spi-master-v1.p1: spi-master-v1.c  nbproject/Makefile-${CND_CONF}.m
 	@-${MV} ${OBJECTDIR}/spi-master-v1.d ${OBJECTDIR}/spi-master-v1.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/spi-master-v1.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
+${OBJECTDIR}/leds.p1: leds.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/leds.p1.d 
+	@${RM} ${OBJECTDIR}/leds.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=none   -mdfp="${DFP_DIR}/xc8"  -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/leds.p1 leds.c 
+	@-${MV} ${OBJECTDIR}/leds.d ${OBJECTDIR}/leds.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/leds.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
+${OBJECTDIR}/configuracion.p1: configuracion.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/configuracion.p1.d 
+	@${RM} ${OBJECTDIR}/configuracion.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1  -mdebugger=none   -mdfp="${DFP_DIR}/xc8"  -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/configuracion.p1 configuracion.c 
+	@-${MV} ${OBJECTDIR}/configuracion.d ${OBJECTDIR}/configuracion.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/configuracion.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
 else
 ${OBJECTDIR}/interrupciones.p1: interrupciones.c  nbproject/Makefile-${CND_CONF}.mk 
 	@${MKDIR} "${OBJECTDIR}" 
@@ -264,6 +280,22 @@ ${OBJECTDIR}/spi-master-v1.p1: spi-master-v1.c  nbproject/Makefile-${CND_CONF}.m
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/spi-master-v1.p1 spi-master-v1.c 
 	@-${MV} ${OBJECTDIR}/spi-master-v1.d ${OBJECTDIR}/spi-master-v1.p1.d 
 	@${FIXDEPS} ${OBJECTDIR}/spi-master-v1.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
+${OBJECTDIR}/leds.p1: leds.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/leds.p1.d 
+	@${RM} ${OBJECTDIR}/leds.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/leds.p1 leds.c 
+	@-${MV} ${OBJECTDIR}/leds.d ${OBJECTDIR}/leds.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/leds.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
+	
+${OBJECTDIR}/configuracion.p1: configuracion.c  nbproject/Makefile-${CND_CONF}.mk 
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/configuracion.p1.d 
+	@${RM} ${OBJECTDIR}/configuracion.p1 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c   -mdfp="${DFP_DIR}/xc8"  -O0 -fasmfile -maddrqual=ignore -xassembler-with-cpp -mwarn=-3 -Wa,-a -DXPRJ_default=$(CND_CONF)  -msummary=-psect,-class,+mem,-hex,-file  -ginhx32 -Wl,--data-init -mno-keep-startup -mno-osccal -mno-resetbits -mno-save-resetbits -mno-download -mno-stackcall -mno-default-config-bits $(COMPARISON_BUILD)  -std=c99 -gdwarf-3 -mstack=compiled:auto:auto     -o ${OBJECTDIR}/configuracion.p1 configuracion.c 
+	@-${MV} ${OBJECTDIR}/configuracion.d ${OBJECTDIR}/configuracion.p1.d 
+	@${FIXDEPS} ${OBJECTDIR}/configuracion.p1.d $(SILENT) -rsi ${MP_CC_DIR}../  
 	
 endif
 

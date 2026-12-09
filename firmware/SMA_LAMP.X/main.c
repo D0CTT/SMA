@@ -14,14 +14,28 @@
 #include "sensores.h"
 #include "pwm.h"
 #include "spi-master-v1.h"
+#include "leds.h"
+#include "configuracion.h"
 /*
  * 
  */
-#pragma config FOSC = HS
-#pragma config FOSC = HS
-#pragma config WDTE = OFF
-#pragma config LVP = OFF
+// CONFIG1
+#pragma config FOSC = HS        // Oscillator Selection bits (HS oscillator: High-speed crystal/resonator on RA6/OSC2/CLKOUT and RA7/OSC1/CLKIN)
+#pragma config WDTE = OFF       // Watchdog Timer Enable bit (WDT disabled and can be enabled by SWDTEN bit of the WDTCON register)
+#pragma config PWRTE = ON       // Power-up Timer Enable bit (PWRT enabled)
+#pragma config MCLRE = ON       // RE3/MCLR pin function select bit (RE3/MCLR pin function is MCLR)
+#pragma config CP = OFF         // Code Protection bit (Program memory code protection is disabled)
+#pragma config CPD = OFF        // Data Code Protection bit (Data memory code protection is disabled)
+#pragma config BOREN = OFF      // Brown Out Reset Selection bits (BOR disabled)
+#pragma config IESO = OFF       // Internal External Switchover bit (Internal/External Switchover mode is disabled)
+#pragma config FCMEN = OFF      // Fail-Safe Clock Monitor Enabled bit (Fail-Safe Clock Monitor is disabled)
+#pragma config LVP = OFF        // Low Voltage Programming Enable bit (RB3 pin has digital I/O, HV on MCLR must be used for programming)
 
+// CONFIG2
+#pragma config BOR4V = BOR21V   // Brown-out Reset Selection bit (Brown-out Reset set to 2.1V)
+#pragma config WRT = OFF        // Flash Program Memory Self Write Enable bits (Write protection off)
+
+#define CANTIDAD_LEDS 1
 volatile unsigned char ultimo_comando =0;
 volatile unsigned char ultimo_dato=0;
 
@@ -163,6 +177,9 @@ void main(void)
     OrdenUART orden;
     unsigned char temperatura;
     mediciones_t mediciones;
+    Configuracion config;
+    //Para guardar nueva config
+    unsigned char cambio;
     // Inicializar perifericos
     UART_Init();
     Timer0_Init();
@@ -171,6 +188,21 @@ void main(void)
     sensores_init();
     PWM_Init();
     spi_init();
+   // Recuperar configuracion desde EEPROM
+    Configuracion_Cargar(&config);
+
+    // Recuperar ventilador
+    ventilador_pct = config.ventilador;
+    PWM_SetDuty(ventilador_pct);
+
+    // Recuperar LEDs
+    led_rojo = config.rojo;
+    led_verde = config.verde;
+    led_azul = config.azul;
+    led_brillo = config.brillo;
+
+    LED_Enviar(led_rojo, led_verde, led_azul,led_brillo, CANTIDAD_LEDS);
+
     // Habilitar interrupciones
     INTCONbits.PEIE = 1;
     INTCONbits.GIE = 1;
@@ -182,6 +214,7 @@ void main(void)
         {
             if (Protocolo_RecibirByte(dato, &orden))
             {
+                cambio = 0;
                 ultimo_comando = orden.comando;
                 ultimo_dato = orden.datos[0];
 
@@ -190,13 +223,24 @@ void main(void)
                     case CMD_VENTILADOR:
                         ventilador_pct = orden.datos[0];
                         PWM_SetDuty(ventilador_pct);
+                        cambio = 1;
                         break;
 
                     case CMD_LEDS:
-                        led_rojo = orden.datos[0];
-                        led_verde = orden.datos[1];
-                        led_azul = orden.datos[2];
-                        led_brillo = orden.datos[3];
+                        if (led_rojo != orden.datos[0] ||
+                            led_verde != orden.datos[1] ||
+                            led_azul != orden.datos[2] ||
+                            led_brillo != orden.datos[3])
+                        {
+                            led_rojo = orden.datos[0];
+                            led_verde = orden.datos[1];
+                            led_azul = orden.datos[2];
+                            led_brillo = orden.datos[3];
+
+                            LED_Enviar(led_rojo, led_verde,led_azul, led_brillo,CANTIDAD_LEDS);
+
+                            cambio = 1;
+                        }
                         break;
                 }
             }
