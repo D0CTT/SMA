@@ -223,6 +223,7 @@ void main(void)
                     case CMD_VENTILADOR:
                         ventilador_pct = orden.datos[0];
                         PWM_SetDuty(ventilador_pct);
+                        config.ventilador = ventilador_pct;
                         cambio = 1;
                         break;
 
@@ -236,7 +237,11 @@ void main(void)
                             led_verde = orden.datos[1];
                             led_azul = orden.datos[2];
                             led_brillo = orden.datos[3];
-
+                            //Configutacion
+                            config.rojo = led_rojo;
+                            config.verde = led_verde;
+                            config.azul = led_azul;
+                            config.brillo = led_brillo;
                             LED_Enviar(led_rojo, led_verde,led_azul, led_brillo,CANTIDAD_LEDS);
 
                             cambio = 1;
@@ -280,6 +285,10 @@ void main(void)
             ManejoHumedad(temperatura);
             mediciones=ManejoLuz();
             ManejoCO2(mediciones);
+        }
+        if (cambio){
+            Configuracion_Guardar(&config);
+            cambio =0;
         }
     }
 }
